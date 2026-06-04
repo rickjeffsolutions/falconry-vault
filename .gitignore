@@ -1,0 +1,120 @@
+# falconry-vault .gitignore
+# started this at like 11pm, now its 2am and i still haven't figured out
+# why the UAE credentials keep getting picked up by git. never again.
+
+# --- os garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V000
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# node / js nonsense
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+.next/
+.nuxt/
+.cache/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+*.dist-info/
+
+# compiled / artifacts
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.class
+*.jar
+
+# --- vet reports — DO NOT COMMIT THESE ---
+# Mehmet asked me to add this after the Ankara incident. you know what you did.
+reports/vet/*.pdf
+reports/vet/*.docx
+local_reports/
+bird_health_snapshots/
+*.vet_report
+*.falconer_cert
+
+# --- secrets / credentials — VERY IMPORTANT ---
+# я серьозно, не коммить это
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.local.json
+config/secrets/
+credentials/
+
+# country-specific API credential files
+# each country has its own wildlife authority API, of course they do
+# TODO: consolidate these into one format someday (filed as #118, blocked since Jan 2026)
+creds_uae.json
+creds_sa.json
+creds_kw.json
+creds_qa.json
+creds_om.json
+creds_bh.json
+creds_de.json
+creds_uk.json
+creds_us_falconry.json
+creds_pk.json
+creds_mn.json
+# モンゴルのAPIは壊れてるけどファイルは残しておく — don't delete
+creds_*.local.json
+api_keys/
+*.apikey
+
+# database
+*.sqlite
+*.sqlite3
+*.db
+falconvault_local.db
+migration_state_local/
+
+# logs
+logs/
+*.log
+*.log.*
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# test artifacts
+coverage/
+.nyc_output/
+*.lcov
+test_output/
+fixtures/live/
+
+# misc local dev stuff
+scratch/
+notes_local/
+# pas toucher — Reza's setup scripts are in here and they break if you move anything
+local_setup/
